@@ -1,0 +1,76 @@
+<h1 style="display: flex; justify-content: center;">Users</h1>
+
+<div class="table-1">
+  <table class="tbl">
+    <tr>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Movies</th>
+      <th>Edit</th>
+      <th>Delete</th>
+    </tr>
+
+    <% @users.each do |user| %>
+      <tr>
+        <td><%= user.name %></td>
+        <td><%= user.age %></td>
+        <td><%= user.movies.join(", ") %></td>
+        <td><%= link_to "Edit", edit_user_path(user), class: "add-btn2" %></td>
+        <td><%= button_to "Delete", user_path(user), method: :delete, data: { confirm: "Are you sure?", turbo: false }, class: "add-btn2" %></td>    
+      </tr>
+    <% end %>
+  </table>
+</div>
+
+<div class="btn-add">
+  <%= link_to "Add", new_user_path, class: "add-btn" %>
+</div>
+
+<style>
+  * {
+    background-color: beige;
+  }
+  .btn-add {
+    display: flex;
+    justify-content: center; 
+    margin-top: 30px;
+  }
+
+  .add-btn {
+    padding: 10px 18px;
+    background-color: #2d6cdf;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .add-btn2 {
+    padding: 3px;
+    background-color: #2d6cdf;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .add-btn:hover {
+    background-color: #1f55b3;
+  }
+
+  .table-1 {
+    display: flex;
+    justify-content: center;
+  }
+
+  .tbl {
+    border: 1px solid #333;
+    border-radius: 3px;
+    border-collapse: collapse;
+  }
+
+  .tbl th, .tbl td {
+    border: 1px solid #333;
+    padding: 6px 10px;
+  }
+</style>

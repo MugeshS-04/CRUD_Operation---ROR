@@ -1,0 +1,52 @@
+<h1 style="display: flex; justify-content: center">Edit</h1>
+
+<form action="/users/<%= @user.id %>" method="post" class="add-form">
+    <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+  
+    <input type="hidden" name="_method" value="patch">
+    
+    <label>Name</label>
+    <input type="text" name="user[name]" value="<%= @user.name %>">
+    <label>Age</label>
+    <input type="number" name="user[age]" value="<%= @user.age %>">
+    <label>Movies</label>
+    <input type="text" name="user[movies][]" value="<%= @user.movies %>">
+    
+    <div class="btn-add">
+        <button class="add-btn" type="submit">Update</button>
+    </div>
+    
+</form>
+
+<style>
+    * {
+        background-color: beige;
+    }
+    .add-form {
+        display: flex;
+        flex-direction: column; 
+        max-width: 300px;
+        margin: 0 auto; 
+        gap: 8px;  
+    }
+
+    .btn-add {
+        display: flex;
+        justify-content: center; 
+        margin-top: 30px;
+    }
+
+    .add-btn {
+        padding: 10px 18px;
+        background-color: #2d6cdf;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+    }
+
+    .add-btn:hover {
+        background-color: #1f55b3;
+    }
+    
+</style>

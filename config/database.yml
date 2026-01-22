@@ -1,0 +1,20 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: movies_watch_list_development
+  username: <% ENV["DB_USERNAME"] %>
+  password: <% ENV["DB_PASSWORD"] %>
+  
+test:
+  <<: *default
+  database: movies_watch_list_test
+
+production:
+  <<: *default
+  database: movies_watch_list_production
+  username: movies_watch_list
+  password: <%= ENV["MOVIES_WATCH_LIST_DATABASE_PASSWORD"] %>
